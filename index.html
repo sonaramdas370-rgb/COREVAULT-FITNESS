@@ -3,220 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core Vault Fitness | Elite Performance</title>
-    
-    <!-- Tidio Live Chat Script -->
-    <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
-
+    <title>Core Vault Fitness</title>
     <style>
-        :root {
-            --bg: #0a0a0a;
-            --card-bg: #121212;
-            --accent: #FF5722;
-            --text: #ffffff;
-            --gray: #888888;
-            --border: #222222;
-        }
-        body { background: var(--bg); color: var(--text); margin: 0; font-family: 'Inter', sans-serif; box-sizing: border-box; }
+        body { margin: 0; font-family: 'Arial', sans-serif; background: #000; color: #fff; }
         
-        /* Navigation Header */
-        header { padding: 20px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--bg); z-index: 1000; }
-        .logo { font-size: 16px; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
-        nav a { color: var(--text); text-decoration: none; margin-left: 15px; font-size: 11px; font-weight: 600; opacity: 0.8; }
-        .nav-btn { background: var(--accent); color: white; padding: 6px 14px; border-radius: 4px; text-decoration: none; font-weight: bold; }
-
-        /* Hero Section */
-        .hero { padding: 60px 5%; text-align: left; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1350&q=80') center/cover; }
-        .hero h1 { font-size: 38px; text-transform: uppercase; margin-bottom: 15px; line-height: 1.1; }
-        .hero h1 span { color: var(--accent); }
-        .hero p { color: var(--gray); font-size: 14px; max-width: 600px; margin-bottom: 25px; }
+        /* Header */
+        header { display: flex; justify-content: space-between; padding: 20px 5%; border-bottom: 1px solid #333; }
+        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; text-transform: uppercase; }
         
-        /* Stats Bar */
-        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 25px 5%; background: #000; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center; }
-        .stat-box h2 { font-size: 24px; color: var(--accent); margin: 0; }
-        .stat-box p { color: var(--gray); font-size: 10px; margin: 5px 0 0; text-transform: uppercase; }
+        /* Sections */
+        section { padding: 50px 5%; }
+        h2 { text-transform: uppercase; font-size: 28px; margin-bottom: 30px; }
+        
+        /* Grid Layout for Programs/Trainers */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: #111; padding: 20px; border: 1px solid #222; text-align: center; }
+        .card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px; }
 
-        /* Sections General */
-        .section { padding: 50px 5%; }
-        .section-title { font-size: 26px; text-transform: uppercase; margin-bottom: 5px; }
-        .section-subtitle { color: var(--gray); font-size: 12px; margin-bottom: 30px; }
-
-        /* Programs Grid Boxes - Responsive */
-        .grid-3 { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-        .card img { width: 100%; height: 200px; object-fit: cover; }
-        .card-content { padding: 20px; }
-        .card h3 { margin-top: 0; font-size: 18px; color: var(--accent); }
-        .card p { color: var(--gray); font-size: 13px; line-height: 1.4; }
-
-        /* Pricing Section - Responsive */
-        .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-        .price-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 25px; position: relative; }
-        .price-card.popular { border-color: var(--accent); }
-        .price-card h3 { font-size: 18px; margin-top: 0; }
-        .price { font-size: 32px; font-weight: 800; color: var(--accent); margin: 10px 0; }
-        .features-list { list-style: none; padding: 0; margin: 15px 0; color: var(--gray); font-size: 13px; }
-        .features-list li { margin: 8px 0; }
-        .btn-card { display: block; text-align: center; background: #222; color: white; padding: 12px; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 13px; }
-        .price-card.popular .btn-card { background: var(--accent); }
-
-        /* Secure Member Login Section */
-        .secure-access { background: var(--card-bg); border: 1px solid var(--accent); border-radius: 12px; padding: 30px 20px; max-width: 100%; margin: 0 auto; text-align: center; box-sizing: border-box; }
-        .input-box { width: 100%; padding: 12px; margin: 15px 0; background: #000; border: 1px solid var(--border); color: white; border-radius: 5px; text-align: center; font-size: 18px; letter-spacing: 5px; box-sizing: border-box; }
-        .btn-secure { background: var(--accent); color: white; padding: 12px; border: none; width: 100%; font-weight: bold; cursor: pointer; border-radius: 5px; font-size: 14px; }
-
-        /* Footer */
-        footer { padding: 30px 5%; background: #050505; border-top: 1px solid var(--border); color: var(--gray); font-size: 11px; text-align: center; }
-
-        /* Tablet aur Desktop ke liye (Badi screens par 3 columns honge) */
-        @media(min-width: 768px) {
-            .stats { grid-template-columns: repeat(4, 1fr); }
-            .grid-3 { grid-template-columns: repeat(3, 1fr); }
-            .pricing-grid { grid-template-columns: repeat(3, 1fr); }
-            header { padding: 20px 8%; }
-            .hero { padding: 100px 8%; }
-            .hero h1 { font-size: 52px; }
-            .section { padding: 80px 8%; }
-            .secure-access { max-width: 500px; }
-            footer { display: flex; justify-content: space-between; text-align: left; padding: 40px 8%; }
-        }
+        /* Pricing Table */
+        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .price-box { border: 1px solid #FF5722; padding: 30px; text-align: center; }
+        
+        /* Footer (Email Only) */
+        footer { padding: 40px 5%; border-top: 1px solid #222; text-align: center; color: #888; }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
     <header>
-        <div class="logo">CORE VAULT FITNESS</div>
-        <nav>
-            <a href="#programs">PROGRAMS</a>
-            <a href="#pricing">PRICING</a>
-            <a href="#secure-login" class="nav-btn">MEMBER LOGIN</a>
-        </nav>
+        <div style="font-weight:bold; font-size: 20px;">CORE VAULT FITNESS</div>
+        <div class="nav-links">
+            <a href="#programs">Programs</a>
+            <a href="#trainers">Trainers</a>
+            <a href="#pricing">Pricing</a>
+        </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>STRONGER <span>VERSION OF YOU</span></h1>
-        <p>World-class coaching, elite equipment, and a community that refuses to settle. Whether you're chasing your first rep or your hundredth PR — this is where it happens.</p>
-        <a href="#secure-login" class="nav-btn" style="padding: 14px 28px; display:inline-block;">START FREE TRIAL</a>
-    </section>
-
-    <!-- Stats Bar -->
-    <div class="stats">
-        <div class="stat-box"><h2>12K+</h2><p>Active Members</p></div>
-        <div class="stat-box"><h2>45+</h2><p>Classes / Week</p></div>
-        <div class="stat-box"><h2>18</h2><p>Expert Coaches</p></div>
-        <div class="stat-box"><h2>24/7</h2><p>Access</p></div>
-    </div>
-
-    <!-- Programs Boxes Section -->
-    <section class="section" id="programs">
-        <h2 class="section-title">Train With Intent</h2>
-        <p class="section-subtitle">Three core tracks, each designed inside professional boxes to break plateaus.</p>
-        
-        <div class="grid-3">
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" alt="Strength Lab">
-                <div class="card-content">
-                    <h3>STRENGTH LAB</h3>
-                    <p>Barbell fundamentals and progressive overload programmed by certified strength coaches.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=600&q=80" alt="Metcon Engine">
-                <div class="card-content">
-                    <h3>METCON ENGINE</h3>
-                    <p>High-output conditioning on rowers, bikes and treads with heart-rate zone tracking.</p>
-                </div>
-            </div>
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=600&q=80" alt="Boxing & Impact">
-                <div class="card-content">
-                    <h3>BOXING & IMPACT</h3>
-                    <p>Technical pad work, footwork drills and bag rounds that build power and composure.</p>
-                </div>
-            </div>
+    <section id="programs">
+        <h2>Programs Built To Break Plateaus</h2>
+        <div class="grid">
+            <div class="card"><h3>Power & Strength</h3><p>Barbell fundamentals.</p></div>
+            <div class="card"><h3>HIIT & Conditioning</h3><p>Burn calories fast.</p></div>
+            <div class="card"><h3>Mobility & Yoga</h3><p>Restore range of motion.</p></div>
         </div>
     </section>
 
-    <!-- Pricing / Subscription Models Section -->
-    <section class="section" id="pricing" style="background: #0d0d0d;">
-        <h2 class="section-title">Choose Your Commitment</h2>
-        <p class="section-subtitle">No contracts, no hidden fees. Cancel anytime, 7-day free trial on every plan.</p>
-        
-        <div class="pricing-grid">
-            <div class="price-card">
-                <h3>STARTER</h3>
-                <div class="price">$39<span>/month</span></div>
-                <ul class="features-list">
-                    <li>✓ Open gym access</li>
-                    <li>✓ 2 group classes / week</li>
-                    <li>✓ Locker room access</li>
-                    <li>✓ Fitness assessment</li>
-                </ul>
-                <a href="#secure-login" class="card btn-card">GET STARTED</a>
-            </div>
-            
-            <div class="price-card popular">
-                <span style="background:var(--accent); color:white; font-size:10px; padding:4px 10px; border-radius:3px; font-weight:bold;">MOST POPULAR</span>
-                <h3>ALL-ACCESS</h3>
-                <div class="price">$79<span>/month</span></div>
-                <ul class="features-list">
-                    <li>✓ Unlimited 24/7 access</li>
-                    <li>✓ Unlimited group classes</li>
-                    <li>✓ 1 PT session / month</li>
-                    <li>✓ Recovery & sauna</li>
-                    <li>✓ Nutrition plan</li>
-                </ul>
-                <a href="#secure-login" class="card btn-card" style="background:var(--accent);">JOIN NOW</a>
-            </div>
-            
-            <div class="price-card">
-                <h3>ELITE</h3>
-                <div class="price">$149<span>/month</span></div>
-                <ul class="features-list">
-                    <li>✓ Everything in All-Access</li>
-                    <li>✓ 4 PT sessions / month</li>
-                    <li>✓ Custom programming</li>
-                    <li>✓ Body composition tracking</li>
-                    <li>✓ Priority booking</li>
-                </ul>
-                <a href="#secure-login" class="card btn-card">GO ELITE</a>
-            </div>
+    <section id="trainers">
+        <h2>Our Expert Trainers</h2>
+        <div class="grid">
+            <div class="card"><h3>Marcus Vidal</h3><p>Head Strength Coach</p></div>
+            <div class="card"><h3>Elena Cross</h3><p>Conditioning Lead</p></div>
+            <div class="card"><h3>Darius Kane</h3><p>Boxing & Functional</p></div>
         </div>
     </section>
 
-    <!-- Secure Member Login Portal Section -->
-    <section class="section" id="secure-login">
-        <div class="secure-access">
-            <h2 style="margin-top:0; font-size: 22px;">SECURE MEMBER ACCESS</h2>
-            <p style="color:var(--gray); font-size:12px; margin-bottom:15px;">Enter your 6-Digit Recovery Code or use Biometric Authentication.</p>
-            
-            <form id="loginForm">
-                <input type="text" class="input-box" id="backupCode" placeholder="000000" maxlength="6" required>
-                <button type="submit" class="btn-secure">VERIFY & LOGIN</button>
-            </form>
-            <p style="margin-top:15px; font-size:11px; color:var(--accent);">200% Secure Encryption & Face ID Protected</p>
+    <section id="pricing">
+        <h2>Choose Your Commitment</h2>
+        <div class="pricing">
+            <div class="price-box"><h3>STARTER</h3><p>$39/mo</p></div>
+            <div class="price-box"><h3>ALL-ACCESS</h3><p>$79/mo</p></div>
+            <div class="price-box"><h3>ELITE</h3><p>$149/mo</p></div>
         </div>
     </section>
 
-    <!-- Footer -->
     <footer>
-        <div>CORE VAULT FITNESS © 2026. All rights reserved.</div>
-        <div style="color:var(--text); margin-top: 10px;">Support: Available via Live Chat (Tidio) & Email</div>
+        <p>Email Support: support@corevaultfitness.com</p>
+        <p>124 Foundry Street, Industrial District</p>
     </footer>
 
-    <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const code = document.getElementById('backupCode').value;
-            if(code.length === 6) {
-                alert("Success! Biometric & 6-Digit Code Verified. Welcome to Core Vault Fitness.");
-            } else {
-                alert("Please enter a valid 6-digit code.");
-            }
-        });
-    </script>
-
 </body>
-    </html>
+</html>
