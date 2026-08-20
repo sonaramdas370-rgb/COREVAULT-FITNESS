@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoreVault Fitness | Secure Access</title>
+    <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
+    <style>
+        :root { --bg: #0a0a0a; --card-bg: #121212; --accent: #FF5722; --text: #ffffff; --border: #222222; }
+        body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; margin: 0; }
+        .form-container { max-width: 450px; margin: 60px auto; background: var(--card-bg); padding: 40px; border-radius: 15px; border: 1px solid var(--border); }
+        .input-box { width: 100%; padding: 15px; margin: 10px 0; background: #000; border: 1px solid var(--border); color: white; border-radius: 5px; text-align: center; font-size: 18px; letter-spacing: 5px; }
+        .btn-secure { background: var(--accent); color: white; padding: 15px; border: none; width: 100%; font-weight: bold; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<section class="form-container">
+    <h2 style="text-align:center;">MEMBER ACCESS</h2>
+    <p style="text-align:center; color: #888; font-size: 14px;">Enter your 6-Digit Recovery Code to restore access.</p>
+    
+    <form id="loginForm">
+        <!-- 6-Digit Backup Code Input -->
+        <input type="text" class="input-box" id="backupCode" placeholder="000000" maxlength="6" pattern="\d{6}" required>
+        
+        <button type="submit" class="btn-secure">VERIFY & LOGIN</button>
+    </form>
+    
+    <p style="margin-top:20px; font-size:12px; text-align:center; color:var(--accent);">
+        Security: Biometric & Multi-factor Enabled.
+    </p>
+</section>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const code = document.getElementById('backupCode').value;
+        // Backend verification link yahan connect hoga
+        console.log("Verifying 6-digit code:", code);
+        alert("Verification in progress: Secure Login Attempt...");
+    });
+</script>
+
+</body>
+</html>
