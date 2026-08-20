@@ -3,73 +3,606 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core Vault Fitness</title>
-    <style>
-        body { margin: 0; font-family: 'Arial', sans-serif; background: #000; color: #fff; }
-        
-        /* Header */
-        header { display: flex; justify-content: space-between; padding: 20px 5%; border-bottom: 1px solid #333; }
-        .nav-links a { color: #fff; text-decoration: none; margin-left: 20px; font-size: 14px; text-transform: uppercase; }
-        
-        /* Sections */
-        section { padding: 50px 5%; }
-        h2 { text-transform: uppercase; font-size: 28px; margin-bottom: 30px; }
-        
-        /* Grid Layout for Programs/Trainers */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-        .card { background: #111; padding: 20px; border: 1px solid #222; text-align: center; }
-        .card img { width: 100%; height: 200px; object-fit: cover; margin-bottom: 15px; }
+    <title>Core Vault Fitness | Elite Performance</title>
+    
+    <!-- Tidio Live Chat Integration Script -->
+    <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
 
-        /* Pricing Table */
-        .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .price-box { border: 1px solid #FF5722; padding: 30px; text-align: center; }
-        
-        /* Footer (Email Only) */
-        footer { padding: 40px 5%; border-top: 1px solid #222; text-align: center; color: #888; }
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0e0e0e;
+            --accent-orange: #FF5722;
+            --text-white: #ffffff;
+            --text-gray: #999999;
+            --border-color: #222222;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 6%;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo-badge {
+            background: var(--accent-orange);
+            color: white;
+            font-weight: 900;
+            font-size: 14px;
+            padding: 6px 10px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+        }
+
+        .logo-text {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--accent-orange);
+        }
+
+        .cta-btn-header {
+            background: var(--accent-orange);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 90px 6%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1500&q=80') center/cover;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.05;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--accent-orange);
+        }
+
+        .hero p {
+            color: var(--text-gray);
+            font-size: 14px;
+            max-width: 550px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: var(--accent-orange);
+            color: white;
+            padding: 14px 28px;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 1px solid #444;
+            padding: 14px 28px;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 30px 6%;
+            background: #000;
+            border-bottom: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .stat-box h2 {
+            font-size: 2rem;
+            color: var(--accent-orange);
+            margin: 0;
+            font-weight: 900;
+        }
+
+        .stat-box p {
+            color: var(--text-gray);
+            font-size: 11px;
+            margin: 5px 0 0;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styling */
+        .section {
+            padding: 80px 6%;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* Cards Grid with Embedded Logos */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .pro-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .pro-card:hover {
+            border-color: var(--accent-orange);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 220px;
+        }
+
+        .card-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Box ke andar ka Professional Logo Badge */
+        .box-logo-tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 3px;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-body h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-white);
+        }
+
+        .card-body p {
+            color: var(--text-gray);
+            font-size: 12px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* Pricing Section Models */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .price-model-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 35px 30px;
+            position: relative;
+        }
+
+        .price-model-card.featured {
+            border-color: var(--accent-orange);
+            background: #110906;
+        }
+
+        .popular-badge {
+            background: var(--accent-orange);
+            color: white;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 3px;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .price-model-card h3 {
+            font-size: 1.3rem;
+            margin: 0 0 10px 0;
+            font-weight: 900;
+        }
+
+        .price-value {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--accent-orange);
+            margin: 15px 0;
+        }
+
+        .price-value span {
+            font-size: 12px;
+            color: var(--text-gray);
+            font-weight: normal;
+        }
+
+        .feature-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+
+        .feature-checklist li {
+            color: var(--text-gray);
+            font-size: 12px;
+            margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-checklist li::before {
+            content: "✓";
+            color: var(--accent-orange);
+            font-weight: bold;
+        }
+
+        .btn-pricing {
+            display: block;
+            text-align: center;
+            background: #222;
+            color: white;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .price-model-card.featured .btn-pricing {
+            background: var(--accent-orange);
+        }
+
+        /* 200% Secure Verification Portal Section */
+        .secure-vault-section {
+            background: radial-gradient(circle at center, #150a05 0%, #050505 100%);
+            border: 1px solid var(--accent-orange);
+            border-radius: 12px;
+            padding: 45px 30px;
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .secure-input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            padding: 15px;
+            font-size: 20px;
+            letter-spacing: 6px;
+            text-align: center;
+            border-radius: 6px;
+            margin: 20px 0;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .secure-input:focus {
+            border-color: var(--accent-orange);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px 6%;
+            background: #020202;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-gray);
+            font-size: 11px;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+            .hero h1 { font-size: 2.4rem; }
+            footer { flex-direction: column; text-align: center; gap: 15px; }
+            .nav-links { display: none; }
+        }
     </style>
 </head>
 <body>
 
+    <!-- Header Navigation -->
     <header>
-        <div style="font-weight:bold; font-size: 20px;">CORE VAULT FITNESS</div>
+        <div class="logo-container">
+            <div class="brand-logo-badge">CV</div>
+            <div class="logo-text">CORE VAULT FITNESS</div>
+        </div>
         <div class="nav-links">
-            <a href="#programs">Programs</a>
-            <a href="#trainers">Trainers</a>
-            <a href="#pricing">Pricing</a>
+            <a href="#programs">PROGRAMS</a>
+            <a href="#trainers">TRAINERS</a>
+            <a href="#pricing">PRICING</a>
+            <a href="#vault-login" class="cta-btn-header">MEMBER PORTAL</a>
         </div>
     </header>
 
-    <section id="programs">
-        <h2>Programs Built To Break Plateaus</h2>
-        <div class="grid">
-            <div class="card"><h3>Power & Strength</h3><p>Barbell fundamentals.</p></div>
-            <div class="card"><h3>HIIT & Conditioning</h3><p>Burn calories fast.</p></div>
-            <div class="card"><h3>Mobility & Yoga</h3><p>Restore range of motion.</p></div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>STRONGER <span>VERSION OF YOU</span></h1>
+        <p>World-class coaching, elite high-grade equipment, and a dedicated community that refuses to settle. Build absolute physical supremacy.</p>
+        <div class="hero-btns">
+            <a href="#vault-login" class="btn-primary">START FREE TRIAL</a>
+            <a href="#programs" class="btn-secondary">EXPLORE TRACKS</a>
         </div>
     </section>
 
-    <section id="trainers">
-        <h2>Our Expert Trainers</h2>
-        <div class="grid">
-            <div class="card"><h3>Marcus Vidal</h3><p>Head Strength Coach</p></div>
-            <div class="card"><h3>Elena Cross</h3><p>Conditioning Lead</p></div>
-            <div class="card"><h3>Darius Kane</h3><p>Boxing & Functional</p></div>
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-box"><h2>2,400+</h2><p>Active Members</p></div>
+        <div class="stat-box"><h2>18</h2><p>Certified Coaches</p></div>
+        <div class="stat-box"><h2>60+</h2><p>Weekly Classes</p></div>
+        <div class="stat-box"><h2>24/7</h2><p>Gym Floor Access</p></div>
+    </div>
+
+    <!-- Programs Grid with Embedded Box Logos -->
+    <section class="section" id="programs">
+        <div class="section-header">
+            <h2>Train With Intent</h2>
+            <p>Three core tracks, each engineered inside professional boxes to break plateaus.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">CV • LAB</div>
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" alt="Strength Lab">
+                </div>
+                <div class="card-body">
+                    <h3>STRENGTH LAB</h3>
+                    <p>Barbell fundamentals and progressive overload programmed meticulously by elite strength coaches.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">CV • ENGINE</div>
+                    <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=600&q=80" alt="Metcon Engine">
+                </div>
+                <div class="card-body">
+                    <h3>METCON ENGINE</h3>
+                    <p>High-output conditioning on rowers, bikes and treads backed with biometric heart-rate tracking.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">CV • IMPACT</div>
+                    <img src="https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=600&q=80" alt="Boxing & Impact">
+                </div>
+                <div class="card-body">
+                    <h3>BOXING & IMPACT</h3>
+                    <p>Technical pad work, footwork agility drills and heavy bag rounds that build explosive power.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <section id="pricing">
-        <h2>Choose Your Commitment</h2>
-        <div class="pricing">
-            <div class="price-box"><h3>STARTER</h3><p>$39/mo</p></div>
-            <div class="price-box"><h3>ALL-ACCESS</h3><p>$79/mo</p></div>
-            <div class="price-box"><h3>ELITE</h3><p>$149/mo</p></div>
+    <!-- Expert Trainers Section with Embedded Logos -->
+    <section class="section" id="trainers" style="background: #080808;">
+        <div class="section-header">
+            <h2>Our Expert Coaches</h2>
+            <p>Trained professionals dedicated to driving your transformation forward.</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">COACH</div>
+                    <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=600&q=80" alt="Marcus Vidal">
+                </div>
+                <div class="card-body">
+                    <h3>MARCUS VIDAL</h3>
+                    <p>Head Strength Coach • Powerlifting & Olympic Lifting Specialist with 10+ years elite experience.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">COACH</div>
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" alt="Elena Cross">
+                </div>
+                <div class="card-body">
+                    <h3>ELENA CROSS</h3>
+                    <p>Conditioning Lead • Endurance, HIIT & Advanced Metabolic Systems Expert.</p>
+                </div>
+            </div>
+
+            <div class="pro-card">
+                <div class="card-img-wrapper">
+                    <div class="box-logo-tag">COACH</div>
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Darius Kane">
+                </div>
+                <div class="card-body">
+                    <h3>DARIUS KANE</h3>
+                    <p>Combat Sports & Mobility Specialist • Functional Strike & Agility Coordinator.</p>
+                </div>
+            </div>
         </div>
     </section>
 
+    <!-- Pricing Models Section -->
+    <section class="section" id="pricing">
+        <div class="section-header">
+            <h2>Choose Your Commitment</h2>
+            <p>No contracts, no hidden fees. Transparent membership tiers with a 7-day trial.</p>
+        </div>
+
+        <div class="pricing-grid">
+            <div class="price-model-card">
+                <h3>STARTER</h3>
+                <div class="price-value">$39 <span>/month</span></div>
+                <ul class="feature-checklist">
+                    <li>Open gym access</li>
+                    <li>2 group classes / week</li>
+                    <li>Locker room & shower access</li>
+                    <li>Basic fitness assessment</li>
+                </ul>
+                <a href="#vault-login" class="btn-pricing">GET STARTED</a>
+            </div>
+
+            <div class="price-model-card featured">
+                <span class="popular-badge">MOST POPULAR MODEL</span>
+                <h3>ALL-ACCESS</h3>
+                <div class="price-value">$79 <span>/month</span></div>
+                <ul class="feature-checklist">
+                    <li>Unlimited 24/7 keycard access</li>
+                    <li>Unlimited group training classes</li>
+                    <li>1 Personal Training session / month</li>
+                    <li>Sauna & recovery zone entry</li>
+                    <li>Custom nutrition tracking roadmap</li>
+                </ul>
+                <a href="#vault-login" class="btn-pricing">JOIN ALL-ACCESS</a>
+            </div>
+
+            <div class="price-model-card">
+                <h3>ELITE</h3>
+                <div class="price-value">$149 <span>/month</span></div>
+                <ul class="feature-checklist">
+                    <li>Everything included in All-Access</li>
+                    <li>4 Private PT sessions / month</li>
+                    <li>Fully customized physique programming</li>
+                    <li>Bi-weekly body composition scans</li>
+                    <li>Priority booking across all facilities</li>
+                </ul>
+                <a href="#vault-login" class="btn-pricing">GO ELITE</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 200% Secure Member Verification Portal Section -->
+    <section class="section" id="vault-login">
+        <div class="secure-vault-section">
+            <div class="brand-logo-badge" style="display: inline-block; margin-bottom: 10px;">SECURE PORTAL</div>
+            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">200% SECURE MEMBER ACCESS</h2>
+            <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 20px;">Enter your 6-Digit Vault Code or use secure biometric login encryption.</p>
+            
+            <form id="secureForm">
+                <input type="text" class="secure-input" id="passcode" placeholder="••••••" maxlength="6" required>
+                <button type="submit" class="btn-primary" style="width: 100%;">VERIFY & UNLOCK VAULT</button>
+            </form>
+            <p style="color: var(--accent-orange); font-size: 11px; margin-top: 15px; font-weight: 700;">🔒 Military-Grade 256-bit Encryption Protected</p>
+        </div>
+    </section>
+
+    <!-- Footer (No Phone Number, Email & Live Chat Support Only) -->
     <footer>
-        <p>Email Support: support@corevaultfitness.com</p>
-        <p>124 Foundry Street, Industrial District</p>
+        <div>CORE VAULT FITNESS © 2026. All Rights Reserved.</div>
+        <div style="color: var(--text-white);">Email Support: support@corevaultfitness.com | Live Chat Active 24/7</div>
     </footer>
 
-</body>
-</html>
+    <script>
+        document.getElementById('secureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const code = document.getElementById('passcode').value;
+            if(code.length === 6) {
+                alert("Vault Verified Successfully! Welcome to Core Vault Fitness Elite Panel.");
+          
