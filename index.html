@@ -357,6 +357,37 @@
             background: var(--accent-orange);
         }
 
+        /* Prominent Email Help Banner (Ab yeh beech mein alag se dikhega) */
+        .email-banner-section {
+            background: linear-gradient(135deg, #111, #1a0a05);
+            border: 1px solid var(--accent-orange);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            max-width: 600px;
+            margin: 40px auto 0 auto;
+        }
+
+        .email-banner-section h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            font-weight: 900;
+        }
+
+        .email-link-btn {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 13px;
+            margin-top: 15px;
+            letter-spacing: 1px;
+        }
+
         /* 200% Secure Verification Portal Section */
         .secure-vault-section {
             background: radial-gradient(circle at center, #150a05 0%, #050505 100%);
@@ -387,33 +418,14 @@
             border-color: var(--accent-orange);
         }
 
-        /* Footer with Explicit Highlighted Email */
+        /* Clean Footer */
         footer {
-            padding: 40px 6%;
+            padding: 30px 6%;
             background: #020202;
             border-top: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
             text-align: center;
             color: var(--text-gray);
             font-size: 12px;
-        }
-
-        .footer-email-box {
-            background: #111;
-            border: 1px solid var(--accent-orange);
-            color: var(--text-white);
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-        }
-
-        .footer-email-box a {
-            color: var(--accent-orange);
-            text-decoration: none;
         }
 
         /* Responsive */
@@ -591,6 +603,13 @@
                 <a href="#vault-login" class="btn-pricing">GO ELITE</a>
             </div>
         </div>
+
+        <!-- Prominent Email Support Banner -->
+        <div class="email-banner-section">
+            <h3>Need Direct Assistance?</h3>
+            <p style="color: var(--text-gray); font-size: 13px; margin: 8px 0;">Our administrative team is available around the clock via official electronic mail.</p>
+            <a href="mailto:support@corevaultfitness.com" class="email-link-btn">✉️ support@corevaultfitness.com</a>
+        </div>
     </section>
 
     <!-- Secure Verification Portal Section -->
@@ -598,19 +617,4 @@
         <div class="secure-vault-section">
             <div class="brand-logo-badge" style="display: inline-block; margin-bottom: 10px;">SECURE PORTAL</div>
             <h2 style="font-size: 1.5rem; margin-bottom: 10px;">200% SECURE MEMBER ACCESS</h2>
-            <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 20px;">Enter your 6-Digit Vault Code or use secure biometric login encryption.</p>
-            
-            <form id="secureForm">
-                <input type="text" class="secure-input" id="passcode" placeholder="••••••" maxlength="6" required>
-                <button type="submit" class="btn-primary" style="width: 100%;">VERIFY & UNLOCK VAULT</button>
-            </form>
-            <p style="color: var(--accent-orange); font-size: 11px; margin-top: 15px; font-weight: 700;">🔒 Military-Grade 256-bit Encryption Protected</p>
-        </div>
-    </section>
-
-    <!-- Footer with Highlighted Email Support -->
-    <footer>
-        <div class="footer-email-box">
-            ✉️ Official Email Support: <a href="mailto:support@corevaultfitness.com">support@corevaultfitness.com</a>
-        </div>
-        <div>CORE VAULT FITNESS © 2026. All Rights Reserved. Live Chat & Email Support Active 24/7
+            <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 20px;">Enter your 6-Digit Vault Code or use secure biometric login enc
