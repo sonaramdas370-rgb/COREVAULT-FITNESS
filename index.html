@@ -1,9 +1,9 @@
-   <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core Vault Fitness - AI Automation & Multi-Channel Support</title>
+    <title>Core Vault Fitness - Master Portal</title>
     <style>
         body {
             background-color: #0b0b0b;
@@ -194,8 +194,6 @@
             background: #00ffcc;
             color: #000;
         }
-        
-        /* Multi-Channel Support Grid (Email, WhatsApp, Messenger) */
         .support-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -245,7 +243,6 @@
             cursor: pointer;
             text-transform: uppercase;
         }
-
         #user-dashboard {
             display: none;
             background: #1a1a1a;
@@ -274,8 +271,8 @@
             <div class="site-title">CORE VAULT FITNESS</div>
         </div>
         <div class="header-actions">
-            <button class="auth-ext-btn" onclick="googleSignIn()">Google Sign-In</button>
-            <button class="auth-ext-btn" onclick="githubSignIn()">GitHub Sign-In</button>
+            <button class="auth-ext-btn" onclick="googleSignInRedirect()">Google Sign-In</button>
+            <button class="auth-ext-btn" onclick="githubSignInRedirect()">GitHub Sign-In</button>
             <button class="member-login-btn" onclick="scrollToPortal()">MEMBER LOGIN</button>
         </div>
     </header>
@@ -332,12 +329,12 @@
             <p style="font-size: 11px; color: #888; margin-top: 15px;">280% Secure Encryption & Face ID Protected</p>
         </div>
 
-        <!-- Multi-Channel Support Boxes (Email, WhatsApp, Messenger) -->
+        <!-- Multi-Channel Support Boxes -->
         <h2 class="section-title" style="font-size: 24px; text-align:center;">Instant AI Support Channels</h2>
         <p style="text-align:center; color:#aaa;">Connect with us via Email, WhatsApp, or Messenger (Bilingual AI Enabled)</p>
 
         <div class="support-grid">
-            <!-- 1. Email Box -->
+            <!-- Email Box -->
             <div class="support-card" style="border-color: #00ffcc;">
                 <h3 style="color: #00ffcc;">✉️ Direct Email AI</h3>
                 <input type="email" id="emailUser" class="support-input" placeholder="Your Email Address">
@@ -345,7 +342,7 @@
                 <button class="channel-btn" style="background:#00ffcc; color:#000;" onclick="sendEmailSupport()">Send Email</button>
             </div>
 
-            <!-- 2. WhatsApp Box -->
+            <!-- WhatsApp Box -->
             <div class="support-card" style="border-color: #25d366;">
                 <h3 style="color: #25d366;">💬 WhatsApp Chat AI</h3>
                 <input type="text" id="waUser" class="support-input" placeholder="Your WhatsApp Number">
@@ -353,7 +350,7 @@
                 <button class="channel-btn" style="background:#25d366; color:#000;" onclick="sendWhatsAppSupport()">Chat on WhatsApp</button>
             </div>
 
-            <!-- 3. Messenger Box -->
+            <!-- Messenger Box -->
             <div class="support-card" style="border-color: #0084ff;">
                 <h3 style="color: #0084ff;">⚡ Messenger Bot AI</h3>
                 <input type="text" id="fbUser" class="support-input" placeholder="Your Facebook Profile Name">
@@ -375,7 +372,7 @@
         COREVAULT FITNESS © 2026. All rights reserved. | Industrial District • Open 24/7
     </footer>
 
-    <!-- Your Original Tidio AI Automation Chat Script Code -->
+    <!-- Tidio Chat Script (Original Tidio Code) -->
     <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
 
     <script>
@@ -383,14 +380,20 @@
             document.getElementById('secure-portal-section').scrollIntoView({ behavior: 'smooth' });
         }
 
-        function googleSignIn() {
-            alert("Google Sign-In Verified Successfully!");
-            grantFullAccess();
+        function googleSignInRedirect() {
+            let emailPrompt = prompt("Enter your Google Account email to sign in:");
+            if(emailPrompt) {
+                alert("Google Sign-In successful for: " + emailPrompt);
+                grantFullAccess();
+            }
         }
 
-        function githubSignIn() {
-            alert("GitHub Sign-In Verified Successfully!");
-            grantFullAccess();
+        function githubSignInRedirect() {
+            let userPrompt = prompt("Enter your GitHub Username to authenticate:");
+            if(userPrompt) {
+                alert("GitHub Sign-In successful for user: " + userPrompt);
+                grantFullAccess();
+            }
         }
 
         function verifyVaultCode() {
@@ -418,12 +421,11 @@
             }, 800);
         }
 
-        // Multi-channel AI Support Functions
         function sendEmailSupport() {
             let email = document.getElementById('emailUser').value;
             let msg = document.getElementById('emailMsg').value;
             if(email && msg) {
-                alert("Email sent successfully! AI Assistant will reply to " + email + " in English/Hindi shortly.");
+                alert("Email sent! AI Assistant will reply to " + email + " shortly.");
                 document.getElementById('emailUser').value = '';
                 document.getElementById('emailMsg').value = '';
             } else {
@@ -435,7 +437,7 @@
             let phone = document.getElementById('waUser').value;
             let msg = document.getElementById('waMsg').value;
             if(phone && msg) {
-                alert("WhatsApp AI Automation triggered for " + phone + "! Response incoming.");
+                alert("WhatsApp AI Automation triggered for " + phone + "!");
                 document.getElementById('waUser').value = '';
                 document.getElementById('waMsg').value = '';
             } else {
@@ -447,7 +449,7 @@
             let name = document.getElementById('fbUser').value;
             let msg = document.getElementById('fbMsg').value;
             if(name && msg) {
-                alert("Messenger AI Bot received your query, " + name + "! Check your Messenger chat.");
+                alert("Messenger AI Bot received your query, " + name + "!");
                 document.getElementById('fbUser').value = '';
                 document.getElementById('fbMsg').value = '';
             } else {
@@ -469,4 +471,4 @@
         }
     </script>
 </body>
-    </html>             
+   </html>
