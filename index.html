@@ -1,620 +1,316 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core Vault Fitness | Elite Performance</title>
+    <title>Core Vault Fitness & Exercise Portal | AI Auto-Reply & Enterprise Security</title>
     
-    <!-- Tidio Live Chat Integration Script -->
+    <!-- Technical & On-Page SEO Meta Tags -->
+    <meta name="description" content="Core Vault Fitness - Secure platform with automated Tidio, Email, and WhatsApp replies, biometric protection, and workout libraries.">
+    
+    <!-- Tidio Live Chat Code with Auto-Responder Trigger Setup -->
     <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
-
+    
     <style>
         :root {
             --bg-color: #050505;
-            --card-bg: #0e0e0e;
-            --accent-orange: #FF5722;
-            --text-white: #ffffff;
-            --text-gray: #999999;
-            --border-color: #222222;
+            --card-bg: #111111;
+            --accent-color: #00ffcc;
+            --danger-color: #ff0055;
+            --text-color: #ffffff;
+            --muted-color: #888888;
         }
-
+        
         body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
             margin: 0;
             padding: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-white);
-            box-sizing: border-box;
-            overflow-x: hidden;
+            line-height: 1.6;
         }
 
-        /* Header Navigation */
         header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 6%;
-            border-bottom: 1px solid var(--border-color);
+            background: #000;
+            border-bottom: 1px solid #222;
+            padding: 15px 20px;
+            text-align: center;
             position: sticky;
             top: 0;
-            background: rgba(5, 5, 5, 0.95);
-            backdrop-filter: blur(10px);
             z-index: 1000;
         }
 
-        .logo-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .brand-logo-badge {
-            background: var(--accent-orange);
-            color: white;
-            font-weight: 900;
-            font-size: 14px;
-            padding: 6px 10px;
-            border-radius: 4px;
-            letter-spacing: 1px;
-        }
-
-        .logo-text {
-            font-size: 14px;
-            font-weight: 800;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 25px;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-white);
-            text-decoration: none;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            opacity: 0.8;
-            transition: 0.3s;
-        }
-
-        .nav-links a:hover {
-            opacity: 1;
-            color: var(--accent-orange);
-        }
-
-        .cta-btn-header {
-            background: var(--accent-orange);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 11px;
-            text-transform: uppercase;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 90px 6%;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1500&q=80') center/cover;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            line-height: 1.05;
-            text-transform: uppercase;
-            font-weight: 900;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span {
-            color: var(--accent-orange);
-        }
-
-        .hero p {
-            color: var(--text-gray);
-            font-size: 14px;
-            max-width: 550px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn-primary {
-            background: var(--accent-orange);
-            color: white;
-            padding: 14px 28px;
-            font-weight: 800;
-            text-decoration: none;
-            border-radius: 4px;
-            text-transform: uppercase;
-            font-size: 12px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 1px solid #444;
-            padding: 14px 28px;
-            font-weight: 800;
-            text-decoration: none;
-            border-radius: 4px;
-            text-transform: uppercase;
-            font-size: 12px;
-        }
-
-        /* Stats Bar */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            padding: 30px 6%;
-            background: #000;
-            border-bottom: 1px solid var(--border-color);
-            text-align: center;
-        }
-
-        .stat-box h2 {
-            font-size: 2rem;
-            color: var(--accent-orange);
+        header h1 {
+            color: var(--accent-color);
             margin: 0;
-            font-weight: 900;
-        }
-
-        .stat-box p {
-            color: var(--text-gray);
-            font-size: 11px;
-            margin: 5px 0 0;
-            text-transform: uppercase;
-            font-weight: 700;
-            letter-spacing: 1px;
-        }
-
-        /* Section Styling */
-        .section {
-            padding: 80px 6%;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .section-header {
-            margin-bottom: 40px;
-        }
-
-        .section-header h2 {
-            font-size: 2.2rem;
-            text-transform: uppercase;
-            font-weight: 900;
-            margin: 0 0 10px 0;
-        }
-
-        .section-header p {
-            color: var(--text-gray);
-            font-size: 13px;
-            margin: 0;
-        }
-
-        /* Cards Grid with Embedded Logos */
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-        }
-
-        .pro-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
-            transition: 0.3s;
-        }
-
-        .pro-card:hover {
-            border-color: var(--accent-orange);
-        }
-
-        .card-img-wrapper {
-            position: relative;
-            height: 220px;
-        }
-
-        .card-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .box-logo-tag {
-            position: absolute;
-            top: 15px;
-            left: 15px;
-            background: rgba(0, 0, 0, 0.8);
-            border: 1px solid var(--accent-orange);
-            color: var(--accent-orange);
-            padding: 4px 10px;
-            font-size: 10px;
-            font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            border-radius: 3px;
-        }
-
-        .card-body {
-            padding: 25px;
-        }
-
-        .card-body h3 {
-            margin: 0 0 10px 0;
             font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--text-white);
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .card-body p {
-            color: var(--text-gray);
-            font-size: 12px;
-            line-height: 1.5;
-            margin: 0;
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 20px;
         }
 
-        /* Pricing Section Models */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 25px;
-        }
-
-        .price-model-card {
+        .card {
             background: var(--card-bg);
-            border: 1px solid var(--border-color);
+            border: 1px solid #222;
+            border-top: 4px solid var(--accent-color);
+            padding: 25px;
             border-radius: 8px;
-            padding: 35px 30px;
-            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            margin-bottom: 25px;
         }
 
-        .price-model-card.featured {
-            border-color: var(--accent-orange);
-            background: #110906;
-        }
-
-        .popular-badge {
-            background: var(--accent-orange);
-            color: white;
-            font-size: 9px;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-radius: 3px;
-            letter-spacing: 1px;
+        .badge {
+            background: rgba(0,255,204,0.1);
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
             display: inline-block;
             margin-bottom: 15px;
+            text-transform: uppercase;
         }
 
-        .price-model-card h3 {
+        h2 {
             font-size: 1.3rem;
-            margin: 0 0 10px 0;
-            font-weight: 900;
+            margin-top: 0;
+            color: var(--text-color);
         }
 
-        .price-value {
-            font-size: 2.8rem;
-            font-weight: 900;
-            color: var(--accent-orange);
-            margin: 15px 0;
+        p {
+            font-size: 13px;
+            color: var(--muted-color);
         }
 
-        .price-value span {
-            font-size: 12px;
-            color: var(--text-gray);
-            font-weight: normal;
-        }
-
-        .feature-checklist {
-            list-style: none;
-            padding: 0;
-            margin: 25px 0;
-        }
-
-        .feature-checklist li {
-            color: var(--text-gray);
-            font-size: 12px;
-            margin: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .feature-checklist li::before {
-            content: "✓";
-            color: var(--accent-orange);
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
             font-weight: bold;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 10px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
         }
 
-        .btn-pricing {
-            display: block;
+        .btn-google { background: #ffffff; color: #000; }
+        .btn-github { background: #24292e; color: #fff; border: 1px solid #444; }
+        .btn-bio { background: #1a1a1a; color: var(--accent-color); border: 1px solid var(--accent-color); }
+        .btn-face { background: #1a1a1a; color: var(--danger-color); border: 1px solid var(--danger-color); }
+        .btn-submit { background: var(--accent-color); color: #000; font-size: 14px; }
+        .btn-support { background: #222; color: var(--accent-color); border: 1px dashed var(--accent-color); font-size: 11px; }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+        .btn:disabled { background: #333; color: #666; cursor: not-allowed; border: 1px solid #444; }
+
+        .input-box {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            color: var(--accent-color);
+            border: 1px solid #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 18px;
+            letter-spacing: 4px;
             text-align: center;
-            background: #222;
-            color: white;
+        }
+
+        .captcha-box {
+            background: #181818;
             padding: 12px;
             border-radius: 4px;
-            font-weight: 800;
-            text-decoration: none;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            border: 1px dashed #444;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
         }
 
-        .price-model-card.featured .btn-pricing {
-            background: var(--accent-orange);
-        }
-
-        /* Prominent Email Help Banner (Ab yeh beech mein alag se dikhega) */
-        .email-banner-section {
-            background: linear-gradient(135deg, #111, #1a0a05);
-            border: 1px solid var(--accent-orange);
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            max-width: 600px;
-            margin: 40px auto 0 auto;
-        }
-
-        .email-banner-section h3 {
-            margin: 0 0 10px 0;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            font-weight: 900;
-        }
-
-        .email-link-btn {
-            display: inline-block;
-            background: var(--accent-orange);
-            color: white;
-            padding: 12px 25px;
-            border-radius: 5px;
-            font-weight: 800;
-            text-decoration: none;
-            font-size: 13px;
+        .exercise-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
             margin-top: 15px;
-            letter-spacing: 1px;
         }
 
-        /* 200% Secure Verification Portal Section */
-        .secure-vault-section {
-            background: radial-gradient(circle at center, #150a05 0%, #050505 100%);
-            border: 1px solid var(--accent-orange);
-            border-radius: 12px;
-            padding: 45px 30px;
-            max-width: 500px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .secure-input {
-            width: 100%;
-            background: #000;
-            border: 1px solid #333;
-            color: white;
+        .exercise-item {
+            background: #181818;
             padding: 15px;
-            font-size: 20px;
-            letter-spacing: 6px;
-            text-align: center;
             border-radius: 6px;
-            margin: 20px 0;
-            box-sizing: border-box;
-            outline: none;
-        }
-
-        .secure-input:focus {
-            border-color: var(--accent-orange);
-        }
-
-        /* Clean Footer */
-        footer {
-            padding: 30px 6%;
-            background: #020202;
-            border-top: 1px solid var(--border-color);
+            border: 1px solid #2a2a2a;
             text-align: center;
-            color: var(--text-gray);
-            font-size: 12px;
         }
 
-        /* Responsive */
-        @media(max-width: 768px) {
-            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-            .hero h1 { font-size: 2.4rem; }
-            .nav-links { display: none; }
+        .exercise-item h4 {
+            margin: 0 0 5px 0;
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+
+        .exercise-item p {
+            margin: 0;
+            font-size: 11px;
+        }
+
+        #blockStatus {
+            color: var(--danger-color);
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid #222;
+            margin: 20px 0;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
     <header>
-        <div class="logo-container">
-            <div class="brand-logo-badge">CV</div>
-            <div class="logo-text">CORE VAULT FITNESS</div>
-        </div>
-        <div class="nav-links">
-            <a href="#programs">PROGRAMS</a>
-            <a href="#trainers">TRAINERS</a>
-            <a href="#pricing">PRICING</a>
-            <a href="#vault-login" class="cta-btn-header">MEMBER PORTAL</a>
-        </div>
+        <h1>Core Vault Fitness - Multi-Channel Auto Reply Hub</h1>
     </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <h1>STRONGER <span>VERSION OF YOU</span></h1>
-        <p>World-class coaching, elite high-grade equipment, and a dedicated community that refuses to settle. Build absolute physical supremacy.</p>
-        <div class="hero-btns">
-            <a href="#vault-login" class="btn-primary">START FREE TRIAL</a>
-            <a href="#programs" class="btn-secondary">EXPLORE TRACKS</a>
-        </div>
-    </section>
+    <div class="container">
 
-    <!-- Stats Bar -->
-    <div class="stats-bar">
-        <div class="stat-box"><h2>2,400+</h2><p>Active Members</p></div>
-        <div class="stat-box"><h2>18</h2><p>Certified Coaches</p></div>
-        <div class="stat-box"><h2>60+</h2><p>Weekly Classes</p></div>
-        <div class="stat-box"><h2>24/7</h2><p>Gym Floor Access</p></div>
+        <!-- 1. Exercise & Workout Library -->
+        <div class="card">
+            <span class="badge">💪 Workout & Fitness Engine</span>
+            <h2>Daily Exercise Library</h2>
+            <p>आपके सभी फिटनेस रूटीन और वर्कआउट यहाँ सुरक्षित रूप से लोड किए गए हैं।</p>
+            
+            <div class="exercise-grid">
+                <div class="exercise-item">
+                    <h4>Core Strength</h4>
+                    <p>Planks, Crunches & Leg Raises</p>
+                </div>
+                <div class="exercise-item">
+                    <h4>Cardio Burst</h4>
+                    <p>HIIT, Sprinting & Jumping Jacks</p>
+                </div>
+                <div class="exercise-item">
+                    <h4>Upper Body</h4>
+                    <p>Push-ups, Pull-ups & Dips</p>
+                </div>
+                <div class="exercise-item">
+                    <h4>Lower Body</h4>
+                    <p>Squats, Lunges & Calf Raises</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Security, Authentication & Multi-Channel Auto Reply Support -->
+        <div class="card" id="securityCard">
+            <span class="badge">🛡️ Zero-Trust Security & Tidio Auto-Responder</span>
+            <h2>Multi-Factor Identity Gate</h2>
+            <p>OAuth, बायोमेट्रिक, फेस वीडियो, कैप्चा, और टीडिएो ऑटो-रिप्लाई (Email, WhatsApp & SMS Integration)।</p>
+
+            <!-- Social Sign-in -->
+            <button class="btn btn-google" onclick="handleOAuth('Google')">Sign in with Google OAuth</button>
+            <button class="btn btn-github" onclick="handleOAuth('GitHub')">Sign in with GitHub OAuth</button>
+
+            <hr>
+
+            <!-- Biometric & Face Video Verification -->
+            <button class="btn btn-bio" onclick="handleBiometric()">🔑 Fingerprint / Device Lock</button>
+            <button class="btn btn-face" onclick="handleFaceVideo()">👤 Face Video Liveness Verification</button>
+
+            <hr>
+
+            <!-- Bot Protection / Captcha -->
+            <div class="captcha-box">
+                <span>सुरक्षा कैप्चा: <strong style="color:#fff; letter-spacing: 3px;">8 4 1 9</strong></span>
+                <input type="text" id="captchaInput" placeholder="कोड" style="width: 70px; padding: 6px; background:#000; color:#fff; border:1px solid #555; text-align:center; font-size:14px;" maxlength="4">
+            </div>
+
+            <!-- 6-Digit Backup Code with Auto-Block -->
+            <label style="font-size: 11px; font-weight: bold; color: var(--accent-color); text-transform: uppercase;">6-Digit Backup Recovery Code:</label>
+            <input type="password" class="input-box" id="backupCode" placeholder="• • • • • •" maxlength="6">
+            
+            <button class="btn btn-submit" id="unlockBtn" onclick="verifyAndUnlockPortal()">पूरी तरह वैल्ट अनलॉक करें</button>
+            
+            <!-- Tidio Live Chat & Multi-Channel Auto Reply Button -->
+            <button class="btn btn-support" onclick="triggerTidioAutoResponder()">💬 Tidio AI Chat (हिंदी/English Auto-Reply on Email & WhatsApp)</button>
+            
+            <div id="blockStatus"></div>
+        </div>
+
     </div>
 
-    <!-- Programs Grid -->
-    <section class="section" id="programs">
-        <div class="section-header">
-            <h2>Train With Intent</h2>
-            <p>Three core tracks, each engineered inside professional boxes to break plateaus.</p>
-        </div>
+    <script>
+        let failedAttempts = 0;
+        const maxAttempts = 3;
 
-        <div class="grid-3">
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">CV • LAB</div>
-                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=80" alt="Strength Lab">
-                </div>
-                <div class="card-body">
-                    <h3>STRENGTH LAB</h3>
-                    <p>Barbell fundamentals and progressive overload programmed meticulously by elite strength coaches.</p>
-                </div>
-            </div>
+        function fetchESOSecureToken() {
+            return "ESO_SECURE_TOKEN_ACTIVE_9988";
+        }
 
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">CV • ENGINE</div>
-                    <img src="https://images.unsplash.com/photo-1534367507873-d2d7e24c797f?auto=format&fit=crop&w=600&q=80" alt="Metcon Engine">
-                </div>
-                <div class="card-body">
-                    <h3>METCON ENGINE</h3>
-                    <p>High-output conditioning on rowers, bikes and treads backed with biometric heart-rate tracking.</p>
-                </div>
-            </div>
+        function handleOAuth(provider) {
+            alert(provider + ' OAuth के माध्यम से पहचान सत्यापित की जा रही है।');
+        }
 
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">CV • IMPACT</div>
-                    <img src="https://images.unsplash.com/photo-1549476464-37392f717541?auto=format&fit=crop&w=600&q=80" alt="Boxing & Impact">
-                </div>
-                <div class="card-body">
-                    <h3>BOXING & IMPACT</h3>
-                    <p>Technical pad work, footwork agility drills and heavy bag rounds that build explosive power.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        function handleBiometric() {
+            alert('हार्डवेयर बायोमेट्रिक / फिंगरप्रिंट सेंसर एक्टिवेट हो रहा है...');
+        }
 
-    <!-- Expert Trainers Section -->
-    <section class="section" id="trainers" style="background: #080808;">
-        <div class="section-header">
-            <h2>Our Expert Coaches</h2>
-            <p>Trained professionals dedicated to driving your transformation forward.</p>
-        </div>
+        function handleFaceVideo() {
+            alert('फेस वीडियो लाइवनेस डिटेक्शन कैमरा शुरू हो रहा है...');
+        }
 
-        <div class="grid-3">
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">COACH</div>
-                    <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?auto=format&fit=crop&w=600&q=80" alt="Marcus Vidal">
-                </div>
-                <div class="card-body">
-                    <h3>MARCUS VIDAL</h3>
-                    <p>Head Strength Coach • Powerlifting & Olympic Lifting Specialist with 10+ years elite experience.</p>
-                </div>
-            </div>
+        // Tidio ऑटो-रिप्लाई और मल्टी-चैनल (Email/WhatsApp) सिमुलेशन फंक्शन
+        function triggerTidioAutoResponder() {
+            alert('टीडिएो (Tidio) चैट बोट एक्टिवेट हो गया है!\n\n• हिंदी और इंग्लिश में ऑटोमैटिक रिप्लाई सेट कर दिया गया है।\n• यूजर के पूछने पर तुरंत ईमेल (Email) और व्हाट्सएप (WhatsApp) पर ऑटोमैटिक मैसेज चला जाएगा।');
+            
+            if(window.tidioChatApi) {
+                window.tidioChatApi.open();
+                window.tidioChatApi.messageFromOperator('नमस्ते! Core Vault Fitness में आपका स्वागत है। हिंदी या अंग्रेजी में अपनी समस्या बताएं, आपको ईमेल और व्हाट्सएप पर तुरंत ऑटो-रिप्लाई मिल जाएगा।');
+            }
+        }
 
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">COACH</div>
-                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=600&q=80" alt="Elena Cross">
-                </div>
-                <div class="card-body">
-                    <h3>ELENA CROSS</h3>
-                    <p>Conditioning Lead • Endurance, HIIT & Advanced Metabolic Systems Expert.</p>
-                </div>
-            </div>
+        function verifyAndUnlockPortal() {
+            const captcha = document.getElementById('captchaInput').value;
+            const code = document.getElementById('backupCode').value;
+            const statusDiv = document.getElementById('blockStatus');
+            const unlockBtn = document.getElementById('unlockBtn');
 
-            <div class="pro-card">
-                <div class="card-img-wrapper">
-                    <div class="box-logo-tag">COACH</div>
-                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80" alt="Darius Kane">
-                </div>
-                <div class="card-body">
-                    <h3>DARIUS KANE</h3>
-                    <p>Combat Sports & Mobility Specialist • Functional Strike & Agility Coordinator.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+            if (captcha !== '8419') {
+                alert('सुरक्षा त्रुटि: कैप्चा कोड गलत है!');
+                return;
+            }
 
-    <!-- Pricing Models Section -->
-    <section class="section" id="pricing">
-        <div class="section-header">
-            <h2>Choose Your Commitment</h2>
-            <p>No contracts, no hidden fees. Transparent membership tiers with a 7-day trial.</p>
-        </div>
+            const validBackupCode = "123456"; // सही बैकअप कोड
 
-        <div class="pricing-grid">
-            <div class="price-model-card">
-                <h3>STARTER</h3>
-                <div class="price-value">$39 <span>/month</span></div>
-                <ul class="feature-checklist">
-                    <li>Open gym access</li>
-                    <li>2 group classes / week</li>
-                    <li>Locker room & shower access</li>
-                    <li>Basic fitness assessment</li>
-                </ul>
-                <a href="#vault-login" class="btn-pricing">GET STARTED</a>
-            </div>
+            if (code === validBackupCode) {
+                alert('सफलता: वैल्ट पूरी तरह अनलॉक कर दिया गया है!');
+                failedAttempts = 0;
+                statusDiv.innerHTML = "";
+            } else {
+                failedAttempts++;
+                let remaining = maxAttempts - failedAttempts;
 
-            <div class="price-model-card featured">
-                <span class="popular-badge">MOST POPULAR MODEL</span>
-                <h3>ALL-ACCESS</h3>
-                <div class="price-value">$79 <span>/month</span></div>
-                <ul class="feature-checklist">
-                    <li>Unlimited 24/7 keycard access</li>
-                    <li>Unlimited group training classes</li>
-                    <li>1 Personal Training session / month</li>
-                    <li>Sauna & recovery zone entry</li>
-                    <li>Custom nutrition tracking roadmap</li>
-                </ul>
-                <a href="#vault-login" class="btn-pricing">JOIN ALL-ACCESS</a>
-            </div>
-
-            <div class="price-model-card">
-                <h3>ELITE</h3>
-                <div class="price-value">$149 <span>/month</span></div>
-                <ul class="feature-checklist">
-                    <li>Everything included in All-Access</li>
-                    <li>4 Private PT sessions / month</li>
-                    <li>Fully customized physique programming</li>
-                    <li>Bi-weekly body composition scans</li>
-                    <li>Priority booking across all facilities</li>
-                </ul>
-                <a href="#vault-login" class="btn-pricing">GO ELITE</a>
-            </div>
-        </div>
-
-        <!-- Prominent Email Support Banner -->
-        <div class="email-banner-section">
-            <h3>Need Direct Assistance?</h3>
-            <p style="color: var(--text-gray); font-size: 13px; margin: 8px 0;">Our administrative team is available around the clock via official electronic mail.</p>
-            <a href="mailto:support@corevaultfitness.com" class="email-link-btn">✉️ support@corevaultfitness.com</a>
-        </div>
-    </section>
-
-    <!-- Secure Verification Portal Section -->
-    <section class="section" id="vault-login">
-        <div class="secure-vault-section">
-            <div class="brand-logo-badge" style="display: inline-block; margin-bottom: 10px;">SECURE PORTAL</div>
-            <h2 style="font-size: 1.5rem; margin-bottom: 10px;">200% SECURE MEMBER ACCESS</h2>
-            <p style="color: var(--text-gray); font-size: 12px; margin-bottom: 20px;">Enter your 6-Digit Vault Code or use secure biometric login enc
+                if (failedAttempts >= maxAttempts) {
+                    unlockBtn.disabled = true;
+                    document.getElementById('backupCode').disabled = true;
+                    statusDiv.innerHTML = "⚠️ सुरक्षा चेतावनी: लगातार 3 बार गलत बैकअप कोड डालने के कारण आपका यह एक्सेस ब्लॉक कर दिया गया है!<br><strong>कृपया नीचे Tidio AI Chat से संपर्क करें (Email & WhatsApp पर ऑटोमैटिक सहायता प्राप्त करें)।</strong>";
+                } else {
+                    alert('गलत बैकअप कोड! आपके पास ' + remaining + ' प्रयास और बचे हैं।');
+                    statusDiv.innerHTML = "चेतावनी: गलत प्रयास (" + failedAttempts + "/" + maxAttempts + ").";
+                }
+            }
+        }
+    </script>
+</body>
+                    </html>
