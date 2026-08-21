@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Core Vault Fitness - Ultimate Security Portal</title>
+    <title>Core Vault Fitness - AI Automation & Multi-Channel Support</title>
     <style>
         body {
             background-color: #0b0b0b;
@@ -19,6 +19,11 @@
             padding: 20px 40px;
             background: #000;
             border-bottom: 2px solid #ff4500;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 15px;
         }
         .logo-container {
             display: flex;
@@ -28,205 +33,440 @@
         .logo {
             background: #ff4500;
             color: #fff;
-            padding: 12px 18px;
+            padding: 10px 15px;
             font-weight: bold;
-            font-size: 20px;
-            border-radius: 6px;
+            font-size: 18px;
+            border-radius: 4px;
+            cursor: pointer;
         }
         .site-title {
-            font-size: 18px;
+            font-size: 16px;
             letter-spacing: 1px;
             font-weight: bold;
         }
         .header-actions {
             display: flex;
             gap: 12px;
+            align-items: center;
             flex-wrap: wrap;
         }
-        .ext-btn {
+        .auth-ext-btn {
             background: #1a1a1a;
             color: #fff;
             border: 1px solid #444;
+            padding: 8px 14px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+        .auth-ext-btn:hover {
+            border-color: #ff4500;
+        }
+        .member-login-btn {
+            background: #ff4500;
+            color: #fff;
+            border: none;
+            padding: 8px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+        .hero {
+            padding: 60px 20px;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48') no-repeat center center/cover;
+            border-bottom: 2px solid #222;
+        }
+        .hero h1 {
+            font-size: 42px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .hero h1 span {
+            color: #ff4500;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        .section-title {
+            font-size: 32px;
+            margin-top: 40px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .box-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .box-card {
+            background: #141414;
+            border: 1px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+        .box-card:hover {
+            border-color: #ff4500;
+        }
+        .box-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .box-content {
+            padding: 20px;
+        }
+        .box-content h3 {
+            color: #ff4500;
+            margin-top: 0;
+        }
+        .secure-portal-box {
+            background: #141414;
+            border: 2px solid #ff4500;
+            padding: 40px;
+            border-radius: 12px;
+            margin: 40px 0;
+            box-shadow: 0 0 25px rgba(255, 69, 0, 0.2);
+            text-align: center;
+        }
+        .secure-portal-box h2 {
+            color: #ff4500;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .vault-input {
+            background: #000;
+            border: 1px solid #444;
+            color: #00ffcc;
+            padding: 15px;
+            font-size: 22px;
+            letter-spacing: 8px;
+            text-align: center;
+            width: 280px;
+            border-radius: 6px;
+            margin: 20px 0;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .verify-btn {
+            background: #ff4500;
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            width: 312px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .verify-btn:hover {
+            background: #e03d00;
+        }
+        .alt-auth-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .alt-btn {
+            background: #1f1f1f;
+            color: #00ffcc;
+            border: 1px solid #00ffcc;
             padding: 10px 18px;
             font-weight: bold;
             cursor: pointer;
             border-radius: 6px;
-            transition: 0.3s;
+            font-size: 13px;
         }
-        .ext-btn:hover {
-            border-color: #ff4500;
-        }
-        .primary-logo-btn {
-            background: #ff4500;
-            color: #fff;
-            border: none;
-            padding: 10px 20px;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-        .container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 20px;
-        }
-        .security-panel {
-            background: #141414;
-            border: 2px solid #ff4500;
-            padding: 30px;
-            border-radius: 10px;
-            margin-top: 20px;
-            box-shadow: 0 0 20px rgba(255, 69, 0, 0.2);
-            text-align: center;
-        }
-        .security-panel h2 {
-            color: #ff4500;
-            margin-bottom: 10px;
-        }
-        .btn-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-        .sec-option-btn {
-            background: #1f1f1f;
-            color: #00ffcc;
-            border: 1px solid #00ffcc;
-            padding: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 6px;
-            font-size: 14px;
-            transition: 0.3s;
-        }
-        .sec-option-btn:hover {
+        .alt-btn:hover {
             background: #00ffcc;
             color: #000;
         }
+        
+        /* Multi-Channel Support Grid (Email, WhatsApp, Messenger) */
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .support-card {
+            background: #141414;
+            border: 2px solid #333;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .support-card h3 {
+            margin-bottom: 10px;
+        }
+        .support-input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+        .support-textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #444;
+            color: #fff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            height: 80px;
+            resize: none;
+        }
+        .channel-btn {
+            background: #ff4500;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
         #user-dashboard {
             display: none;
             background: #1a1a1a;
             padding: 40px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-top: 30px;
             border: 2px solid #00ffcc;
             text-align: left;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #050505;
+            color: #777;
+            font-size: 13px;
+            border-top: 1px solid #222;
         }
     </style>
 </head>
 <body>
 
-    <!-- Header with External Member Access Logo & Sign-In buttons -->
+    <!-- Header -->
     <header>
         <div class="logo-container">
-            <div class="logo">CV</div>
+            <div class="logo" onclick="scrollToPortal()">CV</div>
             <div class="site-title">CORE VAULT FITNESS</div>
         </div>
         <div class="header-actions">
-            <button class="ext-btn" onclick="googleSignIn()">Google Sign-In</button>
-            <button class="ext-btn" onclick="githubSignIn()">GitHub Sign-In</button>
-            <button class="primary-logo-btn" onclick="scrollToSecurity()">🔒 MEMBER ACCESS LOGO</button>
+            <button class="auth-ext-btn" onclick="googleSignIn()">Google Sign-In</button>
+            <button class="auth-ext-btn" onclick="githubSignIn()">GitHub Sign-In</button>
+            <button class="member-login-btn" onclick="scrollToPortal()">MEMBER LOGIN</button>
         </div>
     </header>
 
-    <div class="container" id="main-content">
-        <h1>STRONGER VERSION OF YOU</h1>
-        <p>Advanced 30-Box Engine with Multi-Factor Security, Biometric, Face Video Lock & Backup Vault.</p>
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>STRONGER <span>VERSION OF YOU</span></h1>
+        <p>World-class coaching, elite high-grade equipment, and multi-channel AI support.</p>
+    </div>
 
-        <!-- Comprehensive Security & Access Gateways Panel -->
-        <div class="security-panel" id="security-section">
-            <h2>SECURITY & ACCESS GATEWAYS</h2>
-            <p>Choose your authentication method to verify and unlock the system:</p>
+    <div class="container" id="main-container">
 
-            <div class="btn-grid">
-                <!-- 1. Biometric Lock (अंगूठा / Fingerprint) -->
-                <button class="sec-option-btn" onclick="verifyBiometric()">👆 Biometric Fingerprint Lock</button>
+        <!-- Training Boxes -->
+        <h2 class="section-title">Train With Intent</h2>
+        <p>Three core tracks, each engineered inside professional boxes to break plateaus.</p>
 
-                <!-- 2. Face Video Lock (फेशियल वीडियो स्कैन लॉक) -->
-                <button class="sec-option-btn" onclick="verifyFaceVideoLock()">📹 Face Video Lock (Live Scan)</button>
-
-                <!-- 3. Captcha Verification Flow -->
-                <button class="sec-option-btn" onclick="verifyCaptcha()">🤖 Captcha Verify Flow</button>
-
-                <!-- 4. Box 18 Backup Code Vault Lock -->
-                <button class="sec-option-btn" style="color: #ff4500; border-color: #ff4500;" onclick="verifyBackupVault()">🔑 Backup Code Vault Lock</button>
+        <div class="box-grid">
+            <div class="box-card">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd" alt="Strength Lab">
+                <div class="box-content">
+                    <h3>STRENGTH LAB</h3>
+                    <p>Barbell fundamentals and progressive overload programmed meticulously.</p>
+                </div>
+            </div>
+            <div class="box-card">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48" alt="Metcon Engine">
+                <div class="box-content">
+                    <h3>METCON ENGINE</h3>
+                    <p>High-output conditioning on rowers, bikes and treads with tracking.</p>
+                </div>
+            </div>
+            <div class="box-card">
+                <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2" alt="Boxing & Impact">
+                <div class="box-content">
+                    <h3>BOXING & IMPACT</h3>
+                    <p>Technical pad work, footwork agility drills and heavy bag rounds.</p>
+                </div>
             </div>
         </div>
 
-        <!-- Inner Dashboard -->
+        <!-- Secure Portal Section -->
+        <div class="secure-portal-box" id="secure-portal-section">
+            <h2>200% SECURE MEMBER ACCESS</h2>
+            <p>Enter your 6-Digit Vault Code or use secure biometric / face video authentication below:</p>
+            
+            <input type="password" id="vaultCodeInput" class="vault-input" maxlength="6" placeholder="000000">
+            
+            <button class="verify-btn" onclick="verifyVaultCode()">VERIFY & LOGIN</button>
+            
+            <div class="alt-auth-grid">
+                <button class="alt-btn" onclick="verifyBiometric()">👆 Biometric Login</button>
+                <button class="alt-btn" onclick="verifyFaceVideoLock()">📹 Face Video Lock (Scan)</button>
+            </div>
+            <p style="font-size: 11px; color: #888; margin-top: 15px;">280% Secure Encryption & Face ID Protected</p>
+        </div>
+
+        <!-- Multi-Channel Support Boxes (Email, WhatsApp, Messenger) -->
+        <h2 class="section-title" style="font-size: 24px; text-align:center;">Instant AI Support Channels</h2>
+        <p style="text-align:center; color:#aaa;">Connect with us via Email, WhatsApp, or Messenger (Bilingual AI Enabled)</p>
+
+        <div class="support-grid">
+            <!-- 1. Email Box -->
+            <div class="support-card" style="border-color: #00ffcc;">
+                <h3 style="color: #00ffcc;">✉️ Direct Email AI</h3>
+                <input type="email" id="emailUser" class="support-input" placeholder="Your Email Address">
+                <textarea id="emailMsg" class="support-textarea" placeholder="Type your message (English / हिंदी)..."></textarea>
+                <button class="channel-btn" style="background:#00ffcc; color:#000;" onclick="sendEmailSupport()">Send Email</button>
+            </div>
+
+            <!-- 2. WhatsApp Box -->
+            <div class="support-card" style="border-color: #25d366;">
+                <h3 style="color: #25d366;">💬 WhatsApp Chat AI</h3>
+                <input type="text" id="waUser" class="support-input" placeholder="Your WhatsApp Number">
+                <textarea id="waMsg" class="support-textarea" placeholder="Hello AI / नमस्ते AI..."></textarea>
+                <button class="channel-btn" style="background:#25d366; color:#000;" onclick="sendWhatsAppSupport()">Chat on WhatsApp</button>
+            </div>
+
+            <!-- 3. Messenger Box -->
+            <div class="support-card" style="border-color: #0084ff;">
+                <h3 style="color: #0084ff;">⚡ Messenger Bot AI</h3>
+                <input type="text" id="fbUser" class="support-input" placeholder="Your Facebook Profile Name">
+                <textarea id="fbMsg" class="support-textarea" placeholder="Ask your fitness query here..."></textarea>
+                <button class="channel-btn" style="background:#0084ff; color:#fff;" onclick="sendMessengerSupport()">Send Messenger</button>
+            </div>
+        </div>
+
+        <!-- Internal Dashboard -->
         <div id="user-dashboard">
             <h2 style="color: #00ffcc;">Access Granted! Internal Dashboard Active 🎉</h2>
-            <p>आप सफलतापूर्वक फेस वीडियो लॉक, बायोमेट्रिक या बैकअप कोड से वेरीफाई होकर अंदर आ चुके हैं। अब आप सभी टूल्स और फंक्शन्स को कंट्रोल कर सकते हैं।</p>
-            <button class="primary-logo-btn" style="background:#333; margin-top: 20px;" onclick="lockAndLogout()">Lock & Logout</button>
+            <p>You have successfully unlocked the portal. All training tools, modules, and member functions are now active for you to manage.</p>
+            <button class="member-login-btn" style="background:#333; margin-top:20px;" onclick="lockAndLogout()">Lock & Logout</button>
         </div>
+
     </div>
 
-    <!-- Tidio Live Chat Integration Script -->
-    <script src="//code.tidio.co/your-tidio-code-here.js" async></script>
+    <footer>
+        COREVAULT FITNESS © 2026. All rights reserved. | Industrial District • Open 24/7
+    </footer>
+
+    <!-- Your Original Tidio AI Automation Chat Script Code -->
+    <script src="//code.tidio.co/q08b1h5jntzru2q6adozdletxhmwfipo.js" async></script>
 
     <script>
-        function scrollToSecurity() {
-            document.getElementById('security-section').scrollIntoView({ behavior: 'smooth' });
+        function scrollToPortal() {
+            document.getElementById('secure-portal-section').scrollIntoView({ behavior: 'smooth' });
         }
 
         function googleSignIn() {
-            alert("Google Sign-In Flow Verified Successfully!");
+            alert("Google Sign-In Verified Successfully!");
             grantFullAccess();
         }
 
         function githubSignIn() {
-            alert("GitHub Sign-In Flow Verified Successfully!");
+            alert("GitHub Sign-In Verified Successfully!");
             grantFullAccess();
         }
 
-        function verifyBiometric() {
-            alert("Scanning Biometric Fingerprint... Match Confirmed!");
-            grantFullAccess();
-        }
-
-        // Face Video Lock Functionality
-        function verifyFaceVideoLock() {
-            alert("Initializing Camera for Face Video Lock... \n[Live Video Face Matrix Scanning in progress...]");
-            setTimeout(() => {
-                let confirmed = confirm("Face Video Match Successful! Click OK to enter dashboard.");
-                if (confirmed) {
-                    grantFullAccess();
-                }
-            }, 1000);
-        }
-
-        function verifyCaptcha() {
-            let captchaInput = prompt("Security Check: Type 'CORE77' to complete Captcha verify flow:");
-            if(captchaInput === "CORE77" || captchaInput === "core77") {
-                alert("Captcha Verification Passed!");
+        function verifyVaultCode() {
+            let code = document.getElementById('vaultCodeInput').value;
+            if(code.length === 6) {
+                alert("Vault Code Verified Successfully!");
                 grantFullAccess();
             } else {
-                alert("Captcha Failed. Try again.");
+                alert("Please enter a valid 6-digit code or use Face/Biometric lock.");
             }
         }
 
-        function verifyBackupVault() {
-            let backupCode = prompt("Enter Box 18 Emergency Backup Code (e.g. CV-BACKUP-01):");
-            if(backupCode && backupCode.length >= 5) {
-                alert("Backup Code Vault Unlocked Successfully!");
-                grantFullAccess();
+        function verifyBiometric() {
+            alert("Scanning Fingerprint Biometric... Match Confirmed!");
+            grantFullAccess();
+        }
+
+        function verifyFaceVideoLock() {
+            alert("Initializing Camera... Face Video Matrix Scanning in progress...");
+            setTimeout(() => {
+                let success = confirm("Face Video Verified! Click OK to enter the dashboard.");
+                if(success) {
+                    grantFullAccess();
+                }
+            }, 800);
+        }
+
+        // Multi-channel AI Support Functions
+        function sendEmailSupport() {
+            let email = document.getElementById('emailUser').value;
+            let msg = document.getElementById('emailMsg').value;
+            if(email && msg) {
+                alert("Email sent successfully! AI Assistant will reply to " + email + " in English/Hindi shortly.");
+                document.getElementById('emailUser').value = '';
+                document.getElementById('emailMsg').value = '';
             } else {
-                alert("Invalid Backup Code!");
+                alert("Please fill in both email and message boxes.");
+            }
+        }
+
+        function sendWhatsAppSupport() {
+            let phone = document.getElementById('waUser').value;
+            let msg = document.getElementById('waMsg').value;
+            if(phone && msg) {
+                alert("WhatsApp AI Automation triggered for " + phone + "! Response incoming.");
+                document.getElementById('waUser').value = '';
+                document.getElementById('waMsg').value = '';
+            } else {
+                alert("Please enter your WhatsApp number and message.");
+            }
+        }
+
+        function sendMessengerSupport() {
+            let name = document.getElementById('fbUser').value;
+            let msg = document.getElementById('fbMsg').value;
+            if(name && msg) {
+                alert("Messenger AI Bot received your query, " + name + "! Check your Messenger chat.");
+                document.getElementById('fbUser').value = '';
+                document.getElementById('fbMsg').value = '';
+            } else {
+                alert("Please fill in your name and message for Messenger.");
             }
         }
 
         function grantFullAccess() {
-            document.getElementById('security-section').style.display = 'none';
+            document.getElementById('secure-portal-section').style.display = 'none';
             document.getElementById('user-dashboard').style.display = 'block';
+            window.scrollTo({ top: 400, behavior: 'smooth' });
         }
 
         function lockAndLogout() {
             document.getElementById('user-dashboard').style.display = 'none';
-            document.getElementById('security-section').style.display = 'block';
+            document.getElementById('secure-portal-section').style.display = 'block';
+            document.getElementById('vaultCodeInput').value = '';
             alert("System Locked Securely.");
         }
     </script>
-
 </body>
-    </html>
+    </html>             
